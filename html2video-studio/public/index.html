@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d1c">
+  <title>HTML2VIDEO STUDIO</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">▶</span><span>HTML2VIDEO <b>STUDIO</b></span></div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-item" data-view="converter">◉ <span>Converter</span></button>
+        <button class="nav-item" data-view="queue">☷ <span>Rendering Queue</span></button>
+        <button class="nav-item" data-view="history">◷ <span>Export History</span></button>
+        <button class="nav-item" data-view="settings">⚙ <span>Settings</span></button>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span> Local engine ready <small id="cloudBadge">Cloud not connected</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div><div class="eyebrow">VIDEO PRODUCTION WORKSPACE</div><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="plan-pill">FREE WORKSPACE</span><button class="primary-btn" id="newProjectBtn">＋ New conversion</button></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="hero panel">
+          <div><div class="eyebrow cyan">YOUR CREATIVE PIPELINE</div><h2>Turn web animations<br>into <span class="gradient-text">video.</span></h2>
+          <p>Import an HTML project, preview it, then export a video using your browser or a connected rendering server.</p>
+          <button class="primary-btn" id="heroStart">Start a conversion <span>→</span></button></div>
+          <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="preview-tile"><span>HTML</span><b>→</b><span class="video-icon">▶</span><small>MP4 / WEBM</small></div></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card panel"><span>Projects loaded</span><strong id="statProjects">0</strong><small>Stored in this browser session</small></article>
+          <article class="stat-card panel"><span>Videos exported</span><strong id="statExports">0</strong><small>Successful local exports</small></article>
+          <article class="stat-card panel"><span>Local renderer</span><strong class="small-status">Available</strong><small>Depends on browser codecs</small></article>
+          <article class="stat-card panel"><span>Cloud renderer</span><strong class="small-status" id="statCloud">Offline</strong><small id="cloudStatusText">Configure a server in Settings</small></article>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">WORKSPACE</div><h2>Recent projects</h2></div><button class="text-btn" data-goto="history">View exports →</button></div>
+        <div class="panel empty-state" id="recentProjects"><div class="empty-icon">▧</div><h3>Your workspace is ready</h3><p>Projects and exports will appear here as you work.</p><button class="secondary-btn" data-goto="converter">Open converter</button></div>
+        <div class="notice"><b>Free-first setup</b><span>Local rendering works without a server. Cloud rendering requires your own configured Node.js backend.</span></div>
+      </section>
+
+      <section class="view" id="view-converter">
+        <div class="converter-layout">
+          <div class="work-column">
+            <div class="panel upload-panel" id="dropZone">
+              <div class="panel-head"><div><div class="eyebrow">STEP 01</div><h2>Import your project</h2></div><span class="step-tag">HTML / ZIP</span></div>
+              <div class="upload-drop"><div class="upload-symbol">↑</div><h3>Drop your project here</h3><p>or choose a file from your device</p>
+                <label class="primary-btn file-label">Choose project<input id="projectInput" type="file" accept=".html,.htm,.zip"></label>
+                <small>HTML, HTM or ZIP · Maximum 100 MB locally</small>
+              </div>
+              <div class="file-row hidden" id="projectFileRow"><span class="file-icon">HTML</span><div class="file-meta"><b id="projectName">project.html</b><small id="projectMeta">Project loaded</small></div><button class="icon-btn" id="removeProject" title="Remove project">✕</button></div>
+              <div id="analysisBox" class="analysis-box hidden"></div>
+            </div>
+
+            <div class="panel preview-panel">
+              <div class="panel-head"><div><div class="eyebrow">STEP 02</div><h2>Live preview</h2></div><div class="preview-actions"><button class="small-btn" id="previewRestart">↻ Restart</button><button class="small-btn" id="previewFullscreen">⛶ Fullscreen</button></div></div>
+              <div class="preview-stage" id="previewStage"><div class="preview-placeholder"><div class="placeholder-play">▶</div><b>Project preview</b><span>Upload an HTML or ZIP project to begin.</span></div><iframe id="projectFrame" title="Uploaded project preview" sandbox="allow-scripts" class="hidden"></iframe></div>
+              <div class="preview-footer"><span id="previewState"><i class="status-dot muted"></i> Waiting for project</span><label>Viewport <select id="viewportSelect"><option value="1280x720">1280 × 720</option><option value="1920x1080">1920 × 1080</option><option value="1080x1920">1080 × 1920</option><option value="1080x1080">1080 × 1080</option></select></label></div>
+              <div id="projectWarnings" class="warning-list"></div>
+            </div>
+
+            <div class="panel audio-panel">
+              <div class="panel-head"><div><div class="eyebrow">OPTIONAL</div><h2>Audio tracks</h2></div><span class="step-tag">2 TRACKS MAX</span></div>
+              <div class="audio-track"><div class="track-icon">♫</div><div class="track-content"><b>Narration</b><small id="narrationName">No audio selected</small><input type="file" id="narrationInput" accept=".mp3,.wav,.m4a,audio/*"></div><label>Volume <input type="range" id="narrationVolume" min="0" max="100" value="100"></label></div>
+              <div class="audio-track"><div class="track-icon music">♪</div><div class="track-content"><b>Background music</b><small id="musicName">No audio selected</small><input type="file" id="musicInput" accept=".mp3,.wav,.m4a,audio/*"></div><label>Volume <input type="range" id="musicVolume" min="0" max="100" value="35"></label></div>
+              <p class="muted-note">Audio mixing is performed by the cloud renderer. Local Canvas recording captures project audio only when the browser and project expose it to the recording stream.</p>
+            </div>
+          </div>
+
+          <aside class="settings-column">
+            <div class="panel settings-panel">
+              <div class="panel-head"><div><div class="eyebrow">STEP 03</div><h2>Export settings</h2></div></div>
+              <label class="field-label">Rendering engine</label><div class="engine-choice"><label><input type="radio" name="engine" value="auto" checked><span><b>Auto select</b><small>Use project analysis</small></span></label><label><input type="radio" name="engine" value="local"><span><b>Local rendering</b><small>Runs in this browser</small></span></label><label><input type="radio" name="engine" value="cloud"><span><b>Cloud rendering</b><small>Requires server connection</small></span></label></div>
+              <div class="field-grid">
+                <label class="field-label">Resolution<select id="resolution"><option>720p</option><option selected>1080p</option><option>1440p</option><option>4K</option><option>480p</option></select></label>
+                <label class="field-label">Frame rate<select id="fps"><option>24</option><option selected>30</option><option>48</option><option>60</option></select></label>
+                <label class="field-label">Aspect ratio<select id="aspect"><option value="original">Original</option><option value="16:9" selected>16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option><option value="4:3">4:3</option></select></label>
+                <label class="field-label">Format<select id="format"><option value="webm">WebM VP8</option><option value="webm-vp9">WebM VP9</option><option value="mp4">MP4 H.264 (Cloud)</option></select></label>
+                <label class="field-label full">Duration (seconds)<input type="number" id="duration" min="1" max="300" value="10"></label>
+                <label class="field-label full">Bitrate<select id="bitrate"><option value="2">2 Mbps</option><option value="4">4 Mbps</option><option value="8" selected>8 Mbps</option><option value="12">12 Mbps</option><option value="16">16 Mbps</option><option value="24">24 Mbps</option></select></label>
+              </div>
+              <div class="engine-hint" id="engineHint">Canvas projects are best suited to Local Rendering. DOM projects may require Cloud Rendering or screen capture.</div>
+              <button class="primary-btn wide" id="renderBtn" disabled>Start rendering <span>→</span></button>
+              <p class="tiny-center">Rendering time and output support depend on your device and browser.</p>
+            </div>
+            <div class="panel render-panel"><div class="eyebrow">RENDER MONITOR</div><div class="render-status"><span id="renderStatus">Ready</span><span id="renderPercent">0%</span></div><div class="progress-track"><div id="progressBar"></div></div><div class="render-details"><span id="renderEngine">Engine —</span><span id="renderElapsed">Elapsed —</span></div><button class="secondary-btn wide hidden" id="cancelRender">Cancel rendering</button><div id="renderMessage" class="render-message">Your output will appear here after rendering.</div></div>
+          </aside>
+        </div>
+        <div class="panel export-result hidden" id="exportResult"><div class="panel-head"><div><div class="eyebrow">RENDER COMPLETE</div><h2>Your video is ready</h2></div><span class="success-tag">Completed</span></div><video id="outputVideo" controls playsinline></video><div class="export-meta" id="exportMeta"></div><div class="export-actions"><a class="primary-btn" id="downloadVideo" download="html2video-export.webm">↓ Download video</a><button class="secondary-btn" id="clearExport">Remove output</button></div></div>
+      </section>
+
+      <section class="view" id="view-queue"><div class="section-heading"><div><div class="eyebrow">JOB MANAGEMENT</div><h2>Rendering queue</h2></div></div><div class="panel empty-state"><div class="empty-icon">☷</div><h3>No active jobs</h3><p>Start a conversion to see live rendering activity here.</p><button class="secondary-btn" data-goto="converter">Go to converter</button></div><div id="queueItems"></div></section>
+      <section class="view" id="view-history"><div class="section-heading"><div><div class="eyebrow">YOUR OUTPUTS</div><h2>Export history</h2></div><button class="secondary-btn" id="clearHistory">Clear history</button></div><div id="historyList" class="history-list"><div class="panel empty-state"><div class="empty-icon">◷</div><h3>No exports yet</h3><p>Completed exports will be listed here for this session.</p></div></div></section>
+      <section class="view" id="view-settings"><div class="settings-page-grid"><div class="panel"><div class="eyebrow">CLOUD CONNECTION</div><h2>Rendering server</h2><p class="muted-note">Enter the URL of your self-hosted HTML2VIDEO backend. Leave blank to use Local Mode only.</p><label class="field-label">Backend URL<input type="url" id="serverUrl" placeholder="https://your-render-server.example"></label><button class="primary-btn" id="testServer">Test connection</button><p id="serverTestResult" class="muted-note">No server configured.</p></div><div class="panel"><div class="eyebrow">LOCAL CAPABILITIES</div><h2>Browser support</h2><div id="capabilityList"></div></div><div class="panel"><div class="eyebrow">LIMITATIONS</div><h2>Free version</h2><ul class="limit-list"><li>Local capture requires a supported browser, secure context and Canvas-based project.</li><li>Local mode composites multiple Canvas layers, but does not capture ordinary DOM/CSS/SVG elements outside Canvas.</li><li>Cloud rendering uses your own server resources; current cloud duration limit is 120 seconds and upload limit defaults to 50 MB.</li><li>Exports are temporary; download files before closing the page.</li></ul></div></div></section>
+      <footer>HTML2VIDEO STUDIO <span>Local-first · Your projects stay on your device unless you choose Cloud Rendering</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
